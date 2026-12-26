@@ -1,0 +1,946 @@
+/* ==========================================================================
+   Hoja de vida · Nicolás López Mesa
+   Sitio estático en HTML + CSS, con versión imprimible en una página A4.
+   ========================================================================== */
+
+@font-face {
+  font-family: "Montserrat";
+  src: url("assets/fonts/montserrat-500.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Montserrat";
+  src: url("assets/fonts/montserrat-600.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Montserrat";
+  src: url("assets/fonts/montserrat-700.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Montserrat";
+  src: url("assets/fonts/montserrat-800.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Open Sans";
+  src: url("assets/fonts/open-sans-400.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Open Sans";
+  src: url("assets/fonts/open-sans-600.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light;
+  --pine: #173b34;
+  --pine-deep: #122b26;
+  --pine-soft: #1c463d;
+  --pine-ink: #1d3f37;
+  --gold: #c6a15b;
+  --gold-soft: #d6b77a;
+  --cream: #f1ede3;
+  --cream-light: #f5f1e8;
+  --paper: #fbfaf7;
+  --ink: #34423d;
+  --muted: #6c7972;
+  --line: #dde3dc;
+  --white: #ffffff;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--ink);
+  background:
+    radial-gradient(circle at 8% 2%, rgba(198, 161, 91, 0.13), transparent 28rem),
+    radial-gradient(circle at 92% 0%, rgba(23, 59, 52, 0.12), transparent 32rem),
+    #e8e3d8;
+  font-family: "Open Sans", "Segoe UI", sans-serif;
+  font-size: 100%;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: rgba(198, 161, 91, 0.28);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+a:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+  border-radius: 3px;
+}
+
+.svg-sprite {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+.skip-link {
+  position: fixed;
+  top: -5rem;
+  left: 1rem;
+  z-index: 20;
+  padding: 0.7rem 1rem;
+  border-radius: 0.5rem;
+  background: var(--pine);
+  color: var(--white);
+  font-size: 0.85rem;
+  font-weight: 600;
+  transition: top 0.2s ease;
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+/* ── Página ─────────────────────────────────────────────────────────────── */
+.site-shell {
+  min-height: 100vh;
+  padding: clamp(1rem, 3vw, 2.5rem) 1rem 3rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+.page-actions {
+  width: min(100%, 210mm);
+  display: flex;
+  justify-content: flex-end;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  padding: 0.72rem 1.05rem;
+  border-radius: 999px;
+  background: var(--pine);
+  color: var(--white);
+  box-shadow: 0 0.55rem 1.3rem rgba(23, 59, 52, 0.2);
+  font-family: "Montserrat", sans-serif;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.button:hover {
+  background: var(--pine-soft);
+  box-shadow: 0 0.7rem 1.5rem rgba(23, 59, 52, 0.26);
+  transform: translateY(-1px);
+}
+
+.button-icon {
+  width: 0.95rem;
+  height: 0.95rem;
+  flex: 0 0 auto;
+}
+
+/* ── Hoja ───────────────────────────────────────────────────────────────── */
+.cv {
+  width: min(100%, 210mm);
+  overflow: hidden;
+  border-radius: 0.9rem;
+  background: var(--paper);
+  box-shadow:
+    0 2rem 4.5rem -1.6rem rgba(18, 43, 38, 0.42),
+    0 0.45rem 1.2rem rgba(18, 43, 38, 0.08);
+  font-family: "Open Sans", "Segoe UI", sans-serif;
+  color: var(--ink);
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+.cv p {
+  margin-top: 0;
+}
+
+/* ── Hero ───────────────────────────────────────────────────────────────── */
+.hero {
+  position: relative;
+  min-height: 66mm;
+  padding: 11mm 14mm 9mm;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8mm;
+  overflow: hidden;
+  color: var(--white);
+  background:
+    radial-gradient(circle at 92% 8%, rgba(255, 255, 255, 0.07) 0, rgba(255, 255, 255, 0.07) 25%, transparent 25.2%),
+    linear-gradient(126deg, var(--pine-soft) 0%, var(--pine) 45%, var(--pine-deep) 100%);
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  top: -38mm;
+  right: 21mm;
+  width: 82mm;
+  height: 82mm;
+  border: 1px solid rgba(213, 180, 119, 0.14);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 58%;
+  height: 0.45mm;
+  background: linear-gradient(90deg, var(--gold), rgba(198, 161, 91, 0.15));
+  pointer-events: none;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 1;
+  width: 126mm;
+  min-width: 0;
+}
+
+.kicker {
+  margin: 0 0 3.2mm;
+  color: var(--gold-soft);
+  font-family: "Montserrat", sans-serif;
+  font-size: 6pt;
+  font-weight: 600;
+  letter-spacing: 2.35px;
+  text-transform: uppercase;
+}
+
+.name {
+  margin: 0;
+  color: var(--white);
+  font-family: "Montserrat", sans-serif;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.name-first,
+.name-last {
+  display: block;
+}
+
+.name-first {
+  margin-bottom: 1.2mm;
+  color: var(--gold-soft);
+  font-size: 14.5pt;
+  font-weight: 500;
+  letter-spacing: 2.8px;
+}
+
+.name-last {
+  font-size: 30pt;
+  letter-spacing: 0.1px;
+}
+
+.role {
+  margin: 3.1mm 0 0;
+  color: #c6d8ce;
+  font-family: "Montserrat", sans-serif;
+  font-size: 7.4pt;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: 1.45px;
+  text-transform: uppercase;
+}
+
+.contact-strip {
+  margin: 6mm 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 3.2mm 6.4mm;
+  color: #edf4ef;
+  font-size: 7.1pt;
+  font-style: normal;
+  line-height: 1.2;
+}
+
+.contact-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 2mm;
+  white-space: nowrap;
+}
+
+.contact-item > span:last-child {
+  overflow-wrap: anywhere;
+}
+
+a.contact-item {
+  transition: color 0.2s ease;
+}
+
+a.contact-item:hover {
+  color: var(--gold-soft);
+}
+
+.contact-item .ico {
+  width: 4.7mm;
+  height: 4.7mm;
+  flex: 0 0 4.7mm;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 0.25mm solid rgba(213, 180, 119, 0.58);
+  border-radius: 50%;
+  color: #d9bd85;
+}
+
+.contact-item .ico svg {
+  width: 2.25mm;
+  height: 2.25mm;
+  display: block;
+}
+
+.photo-shell {
+  position: relative;
+  z-index: 1;
+  width: 40mm;
+  height: 40mm;
+  flex: 0 0 40mm;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.photo-shell::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 0.25mm solid rgba(213, 180, 119, 0.38);
+  border-radius: 50%;
+  transform: scale(1.1);
+}
+
+.photo {
+  display: block;
+  width: 38mm;
+  height: 38mm;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+/* ── Cuerpo ─────────────────────────────────────────────────────────────── */
+.cv-body {
+  padding: 12mm 14mm 8mm;
+}
+
+.intro-grid {
+  display: grid;
+  grid-template-columns: 1.36fr 1fr;
+  gap: 8mm;
+  align-items: stretch;
+}
+
+.section {
+  margin-top: 12.5mm;
+}
+
+.section-title {
+  margin: 0 0 4mm;
+  display: flex;
+  align-items: center;
+  gap: 2.8mm;
+  color: var(--pine-ink);
+  font-family: "Montserrat", sans-serif;
+  font-size: 8.35pt;
+  font-weight: 700;
+  letter-spacing: 1.55px;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.section-title::before {
+  content: "";
+  width: 5mm;
+  height: 0.45mm;
+  flex: 0 0 5mm;
+  background: var(--gold);
+}
+
+.section-title::after {
+  content: "";
+  height: 0.25mm;
+  flex: 1;
+  background: var(--line);
+}
+
+.profile {
+  margin-bottom: 0;
+  color: var(--ink);
+  font-size: 11.15pt;
+  line-height: 1.74;
+  text-wrap: pretty;
+}
+
+.profile strong {
+  color: var(--pine-ink);
+  font-weight: 600;
+}
+
+.info-card {
+  padding: 4.7mm 4.8mm 4.5mm;
+  border-top: 0.75mm solid var(--gold);
+  border-radius: 1.5mm;
+  background: var(--cream);
+}
+
+.info-card .section-title {
+  margin-bottom: 4.3mm;
+  font-size: 7.9pt;
+  letter-spacing: 1.35px;
+}
+
+.info-card .section-title::after {
+  background: #d9d1bf;
+}
+
+.info-grid {
+  margin: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3.4mm 3.8mm;
+}
+
+.info-item--wide {
+  grid-column: 1 / -1;
+}
+
+.info-item dt {
+  margin: 0 0 0.75mm;
+  color: #7f8f86;
+  font-family: "Montserrat", sans-serif;
+  font-size: 5.25pt;
+  font-weight: 600;
+  letter-spacing: 0.75px;
+  line-height: 1.35;
+  text-transform: uppercase;
+}
+
+.info-item dd {
+  margin: 0;
+  color: #2d3c36;
+  font-size: 8.25pt;
+  line-height: 1.35;
+}
+
+/* ── Educación ──────────────────────────────────────────────────────────── */
+.timeline {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.edu-item {
+  position: relative;
+  margin-bottom: 5.4mm;
+  padding-left: 6mm;
+}
+
+.edu-item:last-child {
+  margin-bottom: 0;
+}
+
+.edu-item::before {
+  content: "";
+  position: absolute;
+  top: 1.4mm;
+  left: 0;
+  width: 2.25mm;
+  height: 2.25mm;
+  border-radius: 50%;
+  background: var(--gold);
+  box-shadow: 0 0 0 1.1mm rgba(198, 161, 91, 0.14);
+}
+
+.edu-item::after {
+  content: "";
+  position: absolute;
+  top: 4.3mm;
+  bottom: -2.6mm;
+  left: 1.02mm;
+  width: 0.2mm;
+  background: #e2e7e0;
+}
+
+.edu-item:last-child::after {
+  display: none;
+}
+
+.edu-head {
+  margin-bottom: 0.9mm;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.6rem 1rem;
+}
+
+.edu-title {
+  margin: 0;
+  color: #1e332d;
+  font-size: 11.1pt;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.edu-status {
+  flex: 0 0 auto;
+  padding: 0.82mm 2.35mm 0.95mm;
+  border-radius: 8mm;
+  background: #e8efe9;
+  color: #2f5b4f;
+  font-family: "Montserrat", sans-serif;
+  font-size: 5.75pt;
+  font-weight: 600;
+  letter-spacing: 0.65px;
+  line-height: 1.3;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.edu-sub {
+  margin: 0;
+  color: var(--muted);
+  font-size: 8.65pt;
+  line-height: 1.4;
+}
+
+/* ── Referencias ────────────────────────────────────────────────────────── */
+.refs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4.5mm;
+}
+
+.ref-card {
+  min-height: 34mm;
+  padding: 4.1mm 4.2mm 3.8mm;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  border: 0.25mm solid #e1e5dc;
+  border-top: 0.8mm solid var(--gold);
+  border-radius: 0 0 1.5mm 1.5mm;
+  background: var(--cream-light);
+}
+
+.ref-name {
+  margin: 0 0 0.75mm;
+  color: #1f3a32;
+  font-family: "Montserrat", sans-serif;
+  font-size: 8.75pt;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.ref-role {
+  margin: 0 0 2.8mm;
+  color: #7b6a4e;
+  font-size: 7.35pt;
+  font-weight: 500;
+  letter-spacing: 0.3px;
+}
+
+.ref-phone {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  gap: 2mm;
+  color: #45544e;
+  font-size: 7.75pt;
+  transition: color 0.2s ease;
+}
+
+.ref-phone:hover {
+  color: var(--pine);
+}
+
+.ref-phone svg {
+  width: 3mm;
+  height: 3mm;
+  flex: 0 0 auto;
+  color: #a27d42;
+}
+
+/* ── Competencias ───────────────────────────────────────────────────────── */
+.skills-band {
+  padding: 6mm 5.4mm 6.3mm;
+  border-left: 0.75mm solid var(--gold);
+  border-radius: 1.5mm;
+  background: var(--cream);
+}
+
+.skills-band .section-title {
+  margin-bottom: 3.6mm;
+  font-size: 8.35pt;
+}
+
+.tags {
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.7mm 1.6mm;
+  list-style: none;
+}
+
+.tag {
+  padding: 1.15mm 2.45mm;
+  border: 0.25mm solid #d6cdbb;
+  border-radius: 10mm;
+  background: rgba(255, 255, 255, 0.45);
+  color: #31453e;
+  font-size: 6.55pt;
+  line-height: 1;
+  letter-spacing: 0.15px;
+}
+
+/* ── Pie de la hoja ─────────────────────────────────────────────────────── */
+.cv-footer {
+  margin-top: auto;
+  padding-top: 4mm;
+  border-top: 0.25mm solid #e1e5dc;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  color: #8b9790;
+  font-family: "Montserrat", sans-serif;
+  font-size: 5.45pt;
+  font-weight: 500;
+  letter-spacing: 1.2px;
+  line-height: 1.6;
+  text-transform: uppercase;
+}
+
+.cv-footer-accent {
+  color: #b78f4f;
+}
+
+/* ==========================================================================
+   Móvil / tablet
+   ========================================================================== */
+@media screen and (max-width: 820px) {
+  .site-shell {
+    padding: 0;
+    gap: 0;
+  }
+
+  .page-actions {
+    width: 100%;
+    padding: 1rem 1rem 0;
+  }
+
+  .button {
+    width: 100%;
+  }
+
+  .cv {
+    width: 100%;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .hero {
+    min-height: 0;
+    padding: 2.35rem 1.25rem 2rem;
+    flex-direction: column;
+    gap: 1.5rem;
+    text-align: center;
+  }
+
+  .hero::before {
+    top: -45mm;
+    right: -30mm;
+  }
+
+  .hero::after {
+    width: 100%;
+  }
+
+  .hero-content {
+    width: 100%;
+  }
+
+  .photo-shell {
+    order: -1;
+    width: 7.4rem;
+    height: 7.4rem;
+    flex-basis: auto;
+  }
+
+  .photo {
+    width: 7.1rem;
+    height: 7.1rem;
+  }
+
+  .kicker {
+    margin-bottom: 1rem;
+    font-size: 0.62rem;
+    letter-spacing: 0.22em;
+  }
+
+  .name-first {
+    margin-bottom: 0.3rem;
+    font-size: 1.05rem;
+    letter-spacing: 0.2em;
+  }
+
+  .name-last {
+    font-size: clamp(2.1rem, 11vw, 2.65rem);
+    line-height: 0.98;
+  }
+
+  .role {
+    margin-top: 1rem;
+    font-size: 0.66rem;
+    letter-spacing: 0.11em;
+    line-height: 1.55;
+  }
+
+  .contact-strip {
+    margin-top: 1.5rem;
+    justify-content: center;
+    gap: 0.75rem 1rem;
+    font-size: 0.78rem;
+    white-space: normal;
+  }
+
+  .contact-item {
+    white-space: normal;
+  }
+
+  .contact-item .ico {
+    width: 1.65rem;
+    height: 1.65rem;
+    flex-basis: 1.65rem;
+  }
+
+  .contact-item .ico svg {
+    width: 0.85rem;
+    height: 0.85rem;
+  }
+
+  .cv-body {
+    padding: 1.5rem 1.15rem 1.75rem;
+  }
+
+  .intro-grid {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .profile {
+    font-size: 1rem;
+    line-height: 1.65;
+  }
+
+  .info-card {
+    padding: 1.25rem 1.15rem;
+  }
+
+  .info-grid {
+    gap: 1rem 0.9rem;
+  }
+
+  .info-item dt {
+    font-size: 0.62rem;
+  }
+
+  .info-item dd {
+    font-size: 0.88rem;
+  }
+
+  .section {
+    margin-top: 2rem;
+  }
+
+  .section-title {
+    margin-bottom: 0.9rem;
+    gap: 0.65rem;
+    font-size: 0.79rem;
+    letter-spacing: 0.14em;
+  }
+
+  .section-title::before {
+    width: 1.2rem;
+    flex-basis: 1.2rem;
+  }
+
+  .edu-item {
+    margin-bottom: 1.4rem;
+    padding-left: 1.35rem;
+  }
+
+  .edu-title {
+    font-size: 1.05rem;
+  }
+
+  .edu-status {
+    padding: 0.25rem 0.55rem 0.3rem;
+    font-size: 0.6rem;
+  }
+
+  .edu-sub {
+    font-size: 0.83rem;
+  }
+
+  .refs {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .ref-card {
+    min-height: 0;
+    padding: 1.15rem;
+  }
+
+  .ref-name {
+    font-size: 0.95rem;
+  }
+
+  .ref-role {
+    margin-bottom: 0.8rem;
+    font-size: 0.78rem;
+  }
+
+  .ref-phone {
+    font-size: 0.82rem;
+  }
+
+  .skills-band {
+    padding: 1.15rem 1.1rem 1.2rem;
+  }
+
+  .skills-band .section-title {
+    margin-bottom: 0.9rem;
+  }
+
+  .tags {
+    gap: 0.45rem;
+  }
+
+  .tag {
+    padding: 0.36rem 0.7rem;
+    font-size: 0.69rem;
+  }
+
+  .cv-footer {
+    margin-top: 1.5rem;
+    padding-top: 0.85rem;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    font-size: 0.57rem;
+  }
+}
+
+/* ==========================================================================
+   Impresión / PDF
+   ========================================================================== */
+@page {
+  size: A4;
+  margin: 0;
+}
+
+@media print {
+  html,
+  body {
+    width: 210mm;
+    min-height: 297mm;
+    background: #ffffff !important;
+  }
+
+  body {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .skip-link,
+  .page-actions {
+    display: none !important;
+  }
+
+  .site-shell {
+    display: block;
+    min-height: 0;
+    padding: 0;
+  }
+
+  .cv {
+    width: 210mm;
+    min-height: 297mm;
+    overflow: visible;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .cv-body {
+    min-height: calc(297mm - 66mm);
+    padding: 12mm 14mm 8mm;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .cv-footer {
+    margin-top: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
