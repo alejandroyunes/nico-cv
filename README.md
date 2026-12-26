@@ -43,9 +43,8 @@ http://localhost:8080
 - Para cambiar la foto, reemplaza `assets/foto-perfil.png` y `assets/foto-perfil.webp` por una imagen cuadrada. La foto actual ya tiene el recorte circular y el aro dorado.
 - Si cambias el nombre, el correo o el teléfono, actualiza también el PDF de descarga o vuelve a generarlo.
 
-### Pendientes de confirmar
+### Pendiente
 
-- **Documento:** la versión actual usa `C.C. 1.040.755.490`. Hay una discrepancia en el escaneo original que conviene confirmar antes de publicar.
 - **Universidad y semestre:** no se incluyeron para no inventar información. Se pueden agregar en el primer registro de la sección **Educación**.
 
 ## Privacidad
