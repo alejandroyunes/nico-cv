@@ -76,3 +76,4 @@ Si después de editar los textos generas un PDF nuevo, reemplaza el archivo que 
 
 Se incluyen versiones subseteadas en WOFF2 de **Montserrat** (SIL Open Font License 1.1) y **Open Sans** (Apache License 2.0). Las licencias están en `assets/fonts/`.
 # nico-cv
+# nico-cv
