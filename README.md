@@ -49,7 +49,7 @@ http://localhost:8080
 
 ## Privacidad
 
-La hoja incluye datos personales del original (documento, fecha de nacimiento, dirección y teléfonos de referencias). Si vas a publicar el sitio en internet, revisa qué datos quieres dejar visibles. El PDF de descarga contiene la misma información.
+La hoja incluye datos personales propios (documento, fecha de nacimiento y dirección) y datos de contacto y documento de las referencias. Si vas a publicar el sitio en internet, revisa qué datos quieres dejar visibles. El PDF de descarga contiene la misma información.
 
 ## Imprimir o generar PDF
 
